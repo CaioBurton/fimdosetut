@@ -251,6 +251,7 @@ export function ListaPage() {
             <DenunciaCard
               denuncia={denuncia}
               autor={autores.get(denuncia.id)}
+              fotoAberta
               actions={
                 <>
                   <BotaoTambemVi

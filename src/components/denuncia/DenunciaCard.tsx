@@ -18,6 +18,7 @@ export function DenunciaCard({
   actions,
   fotoEmAnalise = false,
   autor,
+  fotoAberta = false,
 }: {
   denuncia: Denuncia
   actions?: ReactNode
@@ -25,6 +26,8 @@ export function DenunciaCard({
   fotoEmAnalise?: boolean
   /** Só para o admin: quem fez a denúncia (nome, e-mail ou "Anônimo"). */
   autor?: string
+  /** A foto já aparece expandida, sem precisar tocar em "Ver foto". */
+  fotoAberta?: boolean
 }) {
   const parada = denuncia.local_tipo === 'parada'
   const zona = denuncia.linha?.zona ?? 'outras'
@@ -73,7 +76,9 @@ export function DenunciaCard({
           Foto em análise: aparece depois que a moderação aprovar.
         </p>
       )}
-      {denuncia.foto_path && <FotoDenuncia key={denuncia.foto_path} path={denuncia.foto_path} className="mt-2.5" />}
+      {denuncia.foto_path && (
+        <FotoDenuncia key={denuncia.foto_path} path={denuncia.foto_path} abertaInicial={fotoAberta} className="mt-2.5" />
+      )}
       {actions && <div className="mt-3 flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
