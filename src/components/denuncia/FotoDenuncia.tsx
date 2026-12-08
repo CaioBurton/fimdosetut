@@ -2,11 +2,20 @@ import { useState } from 'react'
 import { urlFoto } from '../../lib/fotosDenuncias'
 
 /**
- * Foto da denúncia, baixada só quando a pessoa pede ("Ver foto"): a lista e o mapa mostram muitas
- * denúncias e carregar todas as imagens gastaria o tráfego de saída do plano gratuito do Supabase.
+ * Foto da denúncia. Por padrão é baixada só quando a pessoa pede ("Ver foto"), para poupar o tráfego
+ * de saída do plano gratuito do Supabase. Com `abertaInicial` (lista de denúncias, paginada) já começa
+ * aberta; o `loading="lazy"` adia o download das que estão longe da tela.
  */
-export function FotoDenuncia({ path, className = '' }: { path: string; className?: string }) {
-  const [aberta, setAberta] = useState(false)
+export function FotoDenuncia({
+  path,
+  className = '',
+  abertaInicial = false,
+}: {
+  path: string
+  className?: string
+  abertaInicial?: boolean
+}) {
+  const [aberta, setAberta] = useState(abertaInicial)
   const [falhou, setFalhou] = useState(false)
   const url = urlFoto(path)
 
